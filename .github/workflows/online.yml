@@ -1,0 +1,21 @@
+# Plays a match by room code over the public relays, every Monday and whenever the network code changes.
+# A red run means online duels are probably broken: see the relay list at the top of src/net.js.
+name: Online check
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 10 * * 1'
+  push:
+    branches: [main]
+    paths: ['src/net.js', 'src/rollback.js', 'test/relays.js', '.github/workflows/online.yml']
+permissions:
+  contents: read
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+      - run: node tools/build.js && node test/relays.js

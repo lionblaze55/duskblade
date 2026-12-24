@@ -1,0 +1,10 @@
+A 2D fighting game played as a paper shadow puppet show. Travel through six lands, beat 24 opponents and relight the lanterns that the Hollow King put out. Or send a friend a five-character code and fight them online.
+
+- Story, Duels, Survival and Training
+- Online duels by room code, on equal stats
+- Eight weapons, each with its own moves and special
+- Armor, helms, upgrades and weapon oils, all bought with coins you win
+- Male and female fighters
+- Free and open source, with no ads, accounts, tracking or purchases
+
+Contains animated fighting. Online duels need an internet connection and use free public relay servers, so they may be unavailable at times.

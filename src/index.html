@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>__NAME__</title>
+<style>
+:root{--ink:#08060a;--paper:#f3ead8;--dim:#b9ad98;--acc:#ff5a36;--gold:#ffc24a;--line:rgba(243,234,216,.16)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--paper);font-family:"sans-serif-condensed","Roboto Condensed","Arial Narrow",Arial,sans-serif;overscroll-behavior:none}
+#c{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;touch-action:none;display:block}
+.scr{position:fixed;top:0;left:0;right:0;bottom:0;display:none;padding:14px 18px;padding:max(14px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 14px max(18px,env(safe-area-inset-left))}
+.scr.on{display:flex}
+.side{margin-left:auto;width:min(56%,560px);height:100%;display:flex;flex-direction:column;gap:10px;background:linear-gradient(90deg,rgba(8,6,10,0),rgba(8,6,10,.82) 16%);padding:6px 4px 6px 54px}
+.side.wide{width:min(62%,640px)}
+h1{margin:0;font-size:clamp(40px,11vh,62px);font-style:italic;font-weight:900;letter-spacing:.06em;line-height:.95;text-transform:uppercase;text-shadow:0 3px 0 rgba(0,0,0,.5)}
+h1 i{display:block;font-size:.21em;letter-spacing:.26em;color:var(--acc);font-style:normal;margin-top:8px}
+h2{margin:0;font-size:clamp(20px,5.4vh,30px);font-style:italic;font-weight:900;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+h2 .sp{flex:1}
+.coin{color:var(--gold);font-style:normal;font-size:.72em;letter-spacing:.04em;white-space:nowrap}
+.coin:before{content:"";display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--gold);margin-right:.35em;box-shadow:inset -2px -2px 0 rgba(0,0,0,.25)}
+button{font:inherit;color:var(--paper);background:rgba(243,234,216,.07);border:1px solid var(--line);border-left:3px solid var(--acc);padding:0 18px;min-height:44px;font-weight:700;font-size:clamp(14px,3.9vh,19px);letter-spacing:.14em;text-transform:uppercase;text-align:left;cursor:pointer;border-radius:0}
+button:active{background:var(--acc);color:#140806}
+button.pri{background:var(--acc);color:#140806;border-color:var(--acc)}
+button.sm{min-height:36px;padding:0 12px;font-size:clamp(11px,3vh,14px);letter-spacing:.1em;border-left-width:1px;text-align:center}
+button.pri .coin{color:inherit;font-size:1em}button.pri .coin:before{background:#7a2408}
+button.ghost{border-left-color:var(--line);color:var(--dim)}
+button[disabled]{opacity:.38;pointer-events:none}
+.col{display:flex;flex-direction:column;gap:8px}.col>*{flex-shrink:0}.row>button.grow{min-height:40px}.row{display:flex;gap:8px;align-items:stretch}.grow{flex:1;min-height:0}
+.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:6px}
+.scroll::-webkit-scrollbar{width:3px}.scroll::-webkit-scrollbar-thumb{background:var(--line)}
+.tabs{display:flex;gap:4px}.tabs button{flex:1;text-align:center;padding:0 4px;border-left-width:1px;min-height:38px;font-size:clamp(11px,3vh,14px)}.tabs button.on{background:var(--paper);color:var(--ink)}
+.item{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);background:rgba(8,6,10,.55)}
+.item.eq{border-color:var(--acc)}
+.item b{font-size:clamp(14px,3.8vh,18px);letter-spacing:.06em;text-transform:uppercase}
+.item small{display:block;color:var(--dim);font-size:clamp(11px,2.9vh,13px);letter-spacing:.03em}
+.item .sp{flex:1;min-width:0}
+.item small.spc{color:#9fd8ff;margin-top:2px}.item small.spc b{font-size:inherit;color:#cdeeff;text-transform:none;letter-spacing:.02em}
+.pips{color:var(--gold);letter-spacing:2px;font-size:11px}
+.chap{margin:10px 0 4px;color:var(--acc);font-weight:900;letter-spacing:.22em;font-size:clamp(11px,3vh,14px);text-transform:uppercase}
+.foe{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--line);background:rgba(8,6,10,.55);margin-bottom:5px}
+.foe.next{border-color:var(--acc);background:rgba(255,90,54,.16)}.foe.lock{opacity:.4}
+.foe b{letter-spacing:.06em;text-transform:uppercase;font-size:clamp(13px,3.7vh,17px)}.foe small{color:var(--dim);margin-left:auto;letter-spacing:.08em;text-transform:uppercase;font-size:clamp(10px,2.8vh,13px)}
+.foe .boss{color:var(--gold)}
+input{font:inherit;color:var(--paper);background:rgba(0,0,0,.5);border:1px solid var(--line);padding:0 12px;min-height:44px;font-size:clamp(15px,4.2vh,20px);letter-spacing:.2em;text-transform:uppercase;width:100%;border-radius:0;outline:none;user-select:text;-webkit-user-select:text}
+input:focus{border-color:var(--acc)}
+label{color:var(--dim);font-size:clamp(10px,2.7vh,12px);letter-spacing:.22em;text-transform:uppercase}
+.code{font-size:clamp(46px,17vh,96px);font-weight:900;letter-spacing:.2em;font-style:italic;line-height:1;color:var(--paper);text-shadow:0 0 30px rgba(255,90,54,.6)}
+.status{color:var(--dim);letter-spacing:.06em;font-size:clamp(13px,3.6vh,16px);min-height:2.6em}
+.status b{color:var(--paper)}
+p{margin:0;color:var(--dim);font-size:clamp(12px,3.3vh,15px);line-height:1.45;letter-spacing:.02em}
+p b{color:var(--paper)}
+.ovl{position:fixed;top:0;left:0;right:0;bottom:0;display:none;align-items:center;justify-content:center;background:rgba(4,3,6,.72)}
+.ovl.on{display:flex}
+.card{width:min(84%,470px);max-height:92%;overflow:auto;padding:20px 22px;background:rgba(10,8,12,.94);border:1px solid var(--line);border-top:3px solid var(--acc);display:flex;flex-direction:column;gap:10px}
+.big{font-size:clamp(34px,11vh,60px);font-style:italic;font-weight:900;letter-spacing:.1em;line-height:1}
+.win{color:var(--gold)}.lose{color:var(--acc)}
+.kv{display:flex;justify-content:space-between;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;font-size:clamp(12px,3.3vh,15px);border-bottom:1px solid var(--line);padding:4px 0}
+.kv b{color:var(--paper)}
+#rot{position:fixed;top:0;left:0;right:0;bottom:0;background:#08060a;display:none;align-items:center;justify-content:center;text-align:center;font-size:20px;letter-spacing:.2em;z-index:9}
+@media (orientation:portrait) and (pointer:coarse){#rot{display:flex}}
+@media (hover:hover){button:hover{background:rgba(243,234,216,.16);cursor:pointer}button.pri:hover{background:#ff7a5a}.foe:not(.lock):hover{background:rgba(255,90,54,.22);cursor:pointer}}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.kb{display:grid;grid-template-columns:1fr minmax(84px,auto) minmax(84px,auto);gap:6px 8px;align-items:center;align-content:start;color:var(--dim);font-size:clamp(12px,3.3vh,15px);letter-spacing:.06em;text-transform:uppercase}.kb button{text-transform:none;letter-spacing:.04em}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;color:var(--dim);font-size:clamp(12px,3.2vh,15px)}.keys b{color:var(--paper);letter-spacing:.08em;text-transform:uppercase}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="scr on" id="s-menu"><div class="side"><div class="grow"></div><h1>__NAME__<i>__TAGLINE__</i></h1><div class="grow"></div>
+ <div class="col"><button class="pri" data-go="story">Story</button><div class="row"><button class="grow" id="m-duel">Duels</button><button class="grow" id="m-surv">Survival</button></div><button data-go="online">Online duel</button><button data-go="armory">Armory</button>
+ <div class="row"><button class="grow" data-go="train">Training</button><button class="grow ghost" data-go="how">Help</button><button class="grow ghost" data-go="opts">Options</button></div></div>
+ <div class="row" style="justify-content:space-between"><label id="m-who"></label><span class="coin" id="m-coin"></span></div></div></div>
+<div class="scr" id="s-story"><div class="side"><h2><button class="sm ghost" data-back>&lsaquo; Back</button>Story<span class="sp"></span><span class="coin" id="st-coin"></span></h2><div class="scroll grow" id="st-list"></div></div></div>
+<div class="scr" id="s-armory"><div class="side wide"><h2><button class="sm ghost" data-back>&lsaquo; Back</button>Armory<span class="sp"></span><span class="coin" id="ar-coin"></span></h2><div class="tabs" id="ar-tabs"></div><div class="scroll grow col" id="ar-list"></div></div></div>
+<div class="scr" id="s-online"><div class="side"><h2><button class="sm ghost" data-back>&lsaquo; Back</button>Online duel</h2>
+ <div class="col grow scroll" id="on-form"><label>Your name</label><input id="on-name" maxlength="14" autocomplete="off" spellcheck="false">
+  <button class="pri" id="on-create">Create a room</button>
+  <label style="margin-top:6px">Or join a friend's room</label><div class="row"><input id="on-code" maxlength="5" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="on-join" style="white-space:nowrap">Join</button></div>
+  <p>Create a room and send the 5-character code to a friend, or type theirs. Both players need an internet connection. Online duels use <b>equal stats</b> &mdash; only your choice of weapon and oil carries over. Your name, look and network address are shared with the other player.</p></div>
+ <div class="col grow" id="on-lobby" style="display:none"><label id="on-lab">Room code</label><div class="code" id="on-show"></div><div class="status" id="on-status"></div><div class="grow"></div><button id="on-link">Copy invite link</button><button class="ghost" id="on-cancel">Cancel</button></div></div></div>
+<div class="scr" id="s-train"><div class="side"><h2><button class="sm ghost" data-back>&lsaquo; Back</button>Training</h2><p>Spar against a mirror of yourself: same weapon, same armor.</p><div class="grow"></div>
+ <div class="col"><button data-train="0.15">Easy <span class="coin" style="float:right">30</span></button><button data-train="0.5">Normal <span class="coin" style="float:right">50</span></button><button data-train="0.9">Hard <span class="coin" style="float:right">80</span></button></div></div></div>
+<div class="scr" id="s-body"><div class="side"><h2><button class="sm ghost" data-back id="b-back">&lsaquo; Back</button>Your fighter</h2><div class="grow"></div>
+ <p>Pick a build for your fighter. It only changes how they look; every move, weapon and stat is the same. You can change it later in Options.</p>
+ <div class="col"><div class="row"><button class="grow" id="b-m">Male</button><button class="grow" id="b-f">Female</button></div><button class="pri" id="b-ok">Continue</button></div></div></div>
+<div class="scr" id="s-how"><div class="side wide"><h2><button class="sm ghost" data-back>&lsaquo; Back</button>How to play</h2><div class="scroll grow col">
+ <div class="keys"><b>Stick</b><span>Walk. Up jumps, down crouches. Tap forward twice to roll, back twice to backflip. Jump while moving to somersault.</span>
+ <b>Fist / blade button</b><span>Weapon attack. Tap again to chain a combo: three hits with weapons, four bare-handed.</span><b>Boot button</b><span>Kick. Fast, short, works with any weapon.</span>
+ <b>+ Forward</b><span>Heavy lunge that breaks a guard. Right next to the enemy it becomes a throw, which can't be blocked.</span><b>+ Up</b><span>Rising strike: launches, and hits jumpers. High kicks hit the head for bonus damage.</span>
+ <b>+ Down</b><span>Low strike or sweep. Must be blocked crouching.</span>
+ <b>Blocking</b><span>Automatic while you stand still or walk back. Crouch to block low. High attacks miss a crouching fighter; jumping attacks beat a crouch block.</span>
+ <b>+ Back</b><span>Spinning backhand or spinning back kick: slower, hits the head hard.</span><b>Heavy button</b><span>Tap for a slow strike that breaks any guard. Hold it to pour the blue bar into the blow, up to double damage and a knockdown.</span><b>Full blue bar</b><span>Hold Heavy for your weapon's signature special. It can't be blocked. The blue bar fills as you land and take hits.</span><b>Oils</b><span>Lamp oil worked into your weapon, bought in the Armory. On a hit it sometimes makes the enemy bleed, freezes them, calls thunder, or drains their health into yours.</span>
+ <b>Keyboard</b><span id="h-keys"></span></div>
+ <p>Win two rounds to win a duel. Story takes you through six lands and their bosses. Duels are quick fights against random opponents for coins. Survival is wave after wave, one round each, with your health carrying over.</p></div></div></div>
+<div class="scr" id="s-opts"><div class="side"><h2><button class="sm ghost" data-back>&lsaquo; Back</button>Options</h2><div class="scroll grow col"><button id="o-ctl"></button><div class="row"><button class="grow" id="o-keys">Key bindings</button><button class="grow" id="o-body"></button></div><div class="row"><button class="grow" id="o-snd"></button><button class="grow" id="o-mus"></button></div><div class="row" id="o-updrow"><button class="grow" id="o-upd"></button><button class="grow" id="o-updnow">Check now</button></div><div class="row"><button class="grow ghost" data-go="about">About</button><button class="grow ghost" id="o-wipe">Reset</button></div></div>
+ <p id="o-stat"></p></div></div>
+<div class="scr" id="s-about"><div class="side wide"><h2><button class="sm ghost" data-back>&lsaquo; Back</button>About</h2><div class="scroll grow col">
+ <p><b>__NAME__ __VERSION__</b> by __AUTHOR__</p>
+ <p>The game is a paper shadow play. A traveller crosses six lands to relight the lanterns that the Hollow King put out.</p>
+ <p>All art, animation, sound and code were made for this game. It uses no outside images, fonts, recordings or libraries, and it is not affiliated with any other game or company.</p>
+ <p><b>License.</b> Free software under the GNU General Public License, version 3. You may use, study, share and change it under those terms. It comes with no warranty. Source code: github.com/__REPO__</p>
+ <p><b>Privacy.</b> No ads, accounts or tracking. Progress stays on this device. Downloaded copies ask GitHub once a day whether there is a new version, which you can turn off in Options. Otherwise the game only goes online when you open or join a room: public relay servers then pass your player name, look and moves to the other player, and a direct link shows each of you the other's network address.</p></div></div></div>
+<div class="scr" id="s-keys"><div class="side wide"><h2><button class="sm ghost" data-back>&lsaquo; Back</button>Key bindings<span class="sp"></span><button class="sm" id="k-reset">Reset</button></h2>
+ <p>Click a slot, then press the key you want. Esc cancels, Backspace clears the slot.</p><div class="scroll grow kb" id="k-list"></div></div></div>
+<div class="ovl" id="o-pause"><div class="card"><div class="big" id="p-title">PAUSED</div><p id="p-text"></p><button class="pri" id="p-resume">Resume</button><button class="ghost" id="p-quit">Quit fight</button></div></div>
+<div class="ovl" id="o-result"><div class="card"><div class="big" id="r-title"></div><p id="r-sub"></p><div id="r-kv"></div><div class="col" id="r-btn"></div></div></div>
+<div class="ovl" id="o-msg"><div class="card"><div class="big" id="g-title" style="font-size:clamp(22px,7vh,34px)"></div><p id="g-text"></p><button class="pri" id="g-ok">OK</button></div></div>
+<div class="ovl" id="o-new"><div class="card"><div class="big" id="u-title" style="font-size:clamp(22px,7vh,34px)"></div><div class="scroll" id="u-notes" style="white-space:pre-line;max-height:38vh;color:var(--dim);font-size:15px;line-height:1.45;margin:8px 0 12px"></div><div class="col"><button class="pri" id="u-get">Download</button><div class="row"><button class="grow ghost" id="u-later">Later</button><button class="grow ghost" id="u-skip">Skip</button></div></div></div></div>
+<div id="rot">ROTATE YOUR DEVICE</div>
+<script>
+/*__JS__*/
+</script></body></html>

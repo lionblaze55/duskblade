@@ -1,0 +1,10 @@
+{
+  "name": "Duskblade",
+  "tagline": "A lantern-lit fighting game",
+  "package": "com.duskblade.game",
+  "repo": "lionblaze55/duskblade",
+  "author": "lionblaze55",
+  "kofi": "https://ko-fi.com/lionblaze55",
+  "version": "1.8.0",
+  "versionCode": 10
+}

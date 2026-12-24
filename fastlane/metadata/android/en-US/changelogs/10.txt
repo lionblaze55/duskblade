@@ -1,0 +1,1 @@
+First public release. Lantern-lit look, new fight display, story text for each land, invite links and a daily update check.

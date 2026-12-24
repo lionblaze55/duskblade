@@ -1,0 +1,42 @@
+# Every push to main runs the tests and updates the website (the gh-pages branch).
+# Pushing a tag like v1.8.0 also builds, signs and publishes a release.
+name: Build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
+      - run: npm run site
+      - name: Update the website
+        if: github.ref == 'refs/heads/main'
+        run: |
+          cd docs && touch .nojekyll && git init -q -b gh-pages && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Website from ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" gh-pages
+      - name: Build, sign and publish the release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          RELEASE_KEY_PEM: ${{ secrets.RELEASE_KEY_PEM }}
+          RELEASE_CERT_PEM: ${{ secrets.RELEASE_CERT_PEM }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$GITHUB_REF_NAME" = "v$(node -p "require('./brand.json').version")" || { echo "The tag doesn't match the version in brand.json"; exit 1; }
+          if [ -z "$RELEASE_KEY_PEM" ] || [ -z "$RELEASE_CERT_PEM" ]; then
+            echo "::notice::No signing secrets, so nothing was published. See Releasing in the README."; exit 0; fi
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then echo "::notice::This release is already published."; exit 0; fi
+          pip install cryptography --break-system-packages
+          export KEYDIR="$RUNNER_TEMP/keys"; mkdir -p "$KEYDIR"
+          printf '%s\n' "$RELEASE_KEY_PEM" > "$KEYDIR/release.key.pem"
+          printf '%s\n' "$RELEASE_CERT_PEM" > "$KEYDIR/release.cert.pem"
+          sh tools/package.sh
+          rm -rf "$KEYDIR"
+          gh release create "$GITHUB_REF_NAME" build/release/* --title "$GITHUB_REF_NAME" --notes-file build/notes.md

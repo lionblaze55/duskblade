@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "build": "node tools/build.js",
+    "apk": "node tools/build.js && python3 tools/mkapk.py build/index.html assets/icon.png build/game.apk && python3 tools/verify.py build/game.apk",
+    "test": "node test/sim.test.js && node test/rollback.test.js",
+    "test:browser": "node tools/build.js && node test/body.js build && node test/update.js build && node test/net.test.js build && node test/desktop.js build",
+    "site": "node tools/build.js && mkdir -p docs/play && cp build/index.html docs/play/index.html && cp assets/icon.png docs/icon.png"
+  },
+  "devDependencies": {
+    "playwright": "^1.40.0"
+  }
+}
