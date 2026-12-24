@@ -6,7 +6,6 @@ First public release.
 
 - The app checks for new versions once a day and shows what changed. You can turn this off or check yourself in Options.
 - Invite links: copy one from your room, and a friend can join from a browser with a tap
-- A fourth relay server, so online rooms work on more networks and keep working when one is down
 
 ## 1.7.0
 

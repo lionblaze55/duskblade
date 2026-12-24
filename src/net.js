@@ -7,7 +7,7 @@
 (function(G){
 const CFG=G.NETCFG={
   // order = preference for relaying game packets (measured: HiveMQ passes 30 msg/s, EMQX caps near 10 msg/s)
-  mqtt:['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt'],
+  mqtt:['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt'],
   peerjs:'wss://0.peerjs.com/peerjs',
   ice:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},{urls:'stun:stun.cloudflare.com:3478'}],
   p2pWait:7000};

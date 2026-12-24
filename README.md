@@ -78,7 +78,7 @@ Publishing needs two repository secrets, `RELEASE_KEY_PEM` and `RELEASE_CERT_PEM
 
 ## Online play
 
-The game has no server of its own. It finds the other player through free public relays (HiveMQ, EMQX, two from Eclipse Mosquitto, and PeerJS) and then connects the two of you directly when it can. Those relays are run by other people for testing and hobby use, so online play may be down at times. They are listed at the top of `src/net.js` if you want to use your own.
+The game has no server of its own. It finds the other player through free public relays (HiveMQ, EMQX, Mosquitto and PeerJS) and then connects the two of you directly when it can. Those relays are run by other people for testing and hobby use, so online play may be down at times. They are listed at the top of `src/net.js` if you want to use your own.
 
 See [PRIVACY.md](PRIVACY.md) for what gets sent.
 
