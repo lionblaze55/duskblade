@@ -72,7 +72,7 @@ To rename the game, run `node tools/rename.js "New Name"`.
 
 ### Releasing
 
-Raise `version` and `versionCode` in `brand.json`, add a section to `CHANGELOG.md`, then push a tag such as `v1.8.0`. GitHub Actions runs the tests, builds the APK and web page, and publishes the release. Installed copies notice it within a day. The website updates by itself on every push to `main`.
+Raise `version` and `versionCode` in `brand.json`, add a section to `CHANGELOG.md`, push, then open Actions > Build and press Run workflow. GitHub runs the tests, builds the APK and web page, and publishes the release. Installed copies notice it within a day. The website updates by itself on every push to `main`.
 
 Publishing needs two repository secrets, `RELEASE_KEY_PEM` and `RELEASE_CERT_PEM`, holding the contents of the two files in `tools/keys`.
 

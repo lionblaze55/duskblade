@@ -1,7 +1,8 @@
 # Every push to main runs the tests and updates the website (the gh-pages branch).
-# Pushing a tag like v1.8.0 also builds, signs and publishes a release.
+# To publish the version in brand.json: Actions > Build > Run workflow. Pushing a tag like v1.8.0 does the same.
 name: Build
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     tags: ['v*']
@@ -23,20 +24,21 @@ jobs:
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Website from ${GITHUB_SHA::7}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" gh-pages
       - name: Build, sign and publish the release
-        if: startsWith(github.ref, 'refs/tags/')
+        if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
         env:
           RELEASE_KEY_PEM: ${{ secrets.RELEASE_KEY_PEM }}
           RELEASE_CERT_PEM: ${{ secrets.RELEASE_CERT_PEM }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          test "$GITHUB_REF_NAME" = "v$(node -p "require('./brand.json').version")" || { echo "The tag doesn't match the version in brand.json"; exit 1; }
+          TAG=v$(node -p "require('./brand.json').version")
+          case "$GITHUB_REF" in refs/tags/*) test "$GITHUB_REF_NAME" = "$TAG" || { echo "The tag doesn't match the version in brand.json"; exit 1; };; esac
           if [ -z "$RELEASE_KEY_PEM" ] || [ -z "$RELEASE_CERT_PEM" ]; then
-            echo "::notice::No signing secrets, so nothing was published. See Releasing in the README."; exit 0; fi
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then echo "::notice::This release is already published."; exit 0; fi
+            echo "::error::Nothing was published: add the two signing secrets first. See Releasing in the README."; exit 1; fi
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "::notice::This release is already published."; exit 0; fi
           pip install cryptography --break-system-packages
           export KEYDIR="$RUNNER_TEMP/keys"; mkdir -p "$KEYDIR"
           printf '%s\n' "$RELEASE_KEY_PEM" > "$KEYDIR/release.key.pem"
           printf '%s\n' "$RELEASE_CERT_PEM" > "$KEYDIR/release.cert.pem"
           sh tools/package.sh
           rm -rf "$KEYDIR"
-          gh release create "$GITHUB_REF_NAME" build/release/* --title "$GITHUB_REF_NAME" --notes-file build/notes.md
+          gh release create "$TAG" build/release/* --target "$GITHUB_SHA" --title "$TAG" --notes-file build/notes.md
